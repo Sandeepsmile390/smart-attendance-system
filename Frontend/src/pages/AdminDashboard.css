@@ -1,0 +1,246 @@
+:root {
+  --primary: #0d6efd;
+  --accent: #00c6ff;
+  --danger: #ff4d4d;
+  --danger-dark: #b30000;
+  --bg-dark: #0f172a;
+  --bg-secondary: #1e293b;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --text-light: #f8f9fa;
+  --text-muted: #adb5bd;
+}
+
+/* ================= BACKGROUND ================= */
+
+.dashboard-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-dark), var(--bg-secondary));
+  font-family: "Poppins", sans-serif;
+  color: var(--text-light);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+  background: rgba(15, 23, 42, 0.95);
+  min-height: 100vh;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  transition: 0.3s;
+}
+
+.sidebar h4 {
+  font-weight: 600;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.sidebar .nav-link {
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Hover */
+.sidebar .nav-link:hover {
+  background: rgba(13, 110, 253, 0.15);
+  color: white;
+  transform: translateX(5px);
+}
+
+/* Active */
+.sidebar .nav-link.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white !important;
+  box-shadow: 0 0 15px rgba(13, 110, 253, 0.4);
+}
+
+/* ================= LOGOUT SPECIAL STYLE ================= */
+
+/* Target Logout (last nav item) */
+.sidebar .nav-link:last-child {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Logout Hover */
+.sidebar .nav-link:last-child:hover {
+  background: rgba(255, 77, 77, 0.15);
+  color: #ff1a1a;
+  transform: translateX(5px);
+}
+
+/* Logout Active */
+.sidebar .nav-link:last-child.active {
+  background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+  color: white !important;
+  box-shadow: 0 0 18px rgba(255, 0, 0, 0.5);
+}
+
+/* ================= CONTENT ================= */
+
+.content-area {
+  padding: 30px;
+}
+
+.page-title {
+  font-weight: 600;
+}
+
+/* ================= CARDS ================= */
+
+.dashboard-card {
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(12px);
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: var(--text-light);
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-card h6 {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ================= ICON ================= */
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.icon-box:hover {
+  transform: scale(1.1);
+}
+
+/* ================= STATUS DOT ================= */
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* ================= TABLE ================= */
+
+.custom-table {
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--text-light);
+}
+
+.custom-table th {
+  background: rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.custom-table td {
+  text-align: center;
+  vertical-align: middle;
+  color: var(--text-muted);
+}
+
+.custom-table tbody tr:hover {
+  background: rgba(13, 110, 253, 0.1);
+  transition: 0.3s;
+}
+
+/* ================= PROGRESS ================= */
+
+.progress {
+  height: 18px;
+  border-radius: 10px;
+}
+
+/* ================= LOGOUT SECTION ================= */
+
+.logout-wrapper {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  animation: scaleIn 0.5s ease-in-out;
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.8s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .sidebar {
+    min-height: auto;
+    text-align: center;
+  }
+
+  .content-area {
+    padding: 20px;
+  }
+
+  .dashboard-card h3 {
+    font-size: 20px;
+  }
+
+  .icon-box {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}

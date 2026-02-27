@@ -1,0 +1,221 @@
+:root {
+  --dark-base: #1a1f25;
+  --accent: #1ec2eb;
+  --accent-light: #3fd4f3;
+  --text-light: #ffffff;
+}
+
+/* ===== Page Background ===== */
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #1a1f25, #11151a, #1a1f25, #0f1318);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== Glass Card ===== */
+.auth-card {
+  width: 450px;
+  padding: 45px;
+  border-radius: 25px;
+  background: rgba(26, 31, 37, 0.9);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(30, 194, 235, 0.3);
+  box-shadow:
+    0 0 25px rgba(30, 194, 235, 0.25),
+    0 0 60px rgba(30, 194, 235, 0.1);
+  color: var(--text-light);
+}
+
+/* ===== Title ===== */
+.auth-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 26px;
+  margin-bottom: 30px;
+  color: var(--accent);
+}
+
+/* ===== Floating Inputs ===== */
+.form-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 12px;
+  font-size: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 194, 235, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.form-group input:focus {
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 12px rgba(30, 194, 235, 0.6);
+}
+
+.form-group label {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  font-size: 14px;
+  color: #aaa;
+  background-color: transparent;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.form-group input:focus + label,
+.form-group input:valid + label {
+  top: -8px;
+  left: 10px;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--dark-base);
+  padding: 0 6px;
+}
+
+/* ===== Button ===== */
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 50px;
+  border: none;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--dark-base);
+  transition: 0.3s ease;
+}
+
+.auth-btn:hover {
+  transform: scale(1.05);
+  background: var(--accent-light);
+  box-shadow: 0 0 25px rgba(30, 194, 235, 0.6);
+}
+
+/* ===== Divider ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 25px 0;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(30, 194, 235, 0.3);
+}
+
+.divider span {
+  padding: 0 10px;
+}
+
+/* ===== Google Button ===== */
+.google-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 50px;
+  border: 1px solid rgba(30, 194, 235, 0.4);
+  background: transparent;
+  color: white;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.3s ease;
+}
+
+.google-btn img {
+  width: 20px;
+}
+
+.google-btn:hover {
+  background: rgba(30, 194, 235, 0.1);
+  box-shadow: 0 0 20px rgba(30, 194, 235, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ===== Bottom Text ===== */
+.bottom-text {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.bottom-text a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.bottom-text a:hover {
+  text-shadow: 0 0 8px var(--accent);
+}
+
+
+/* ===== Floating Select Dropdown ===== */
+.form-group select {
+  width: 100%;
+  padding: 14px 12px;
+  font-size: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 194, 235, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  outline: none;
+  transition: 0.3s ease;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Dropdown Arrow */
+.form-group select {
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%231ec2eb' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+}
+
+/* Focus Effect */
+.form-group select:focus {
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 12px rgba(30, 194, 235, 0.6);
+}
+
+/* Floating Label for Select */
+.form-group select:focus + label,
+.form-group select:valid + label {
+  top: -8px;
+  left: 10px;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--dark-base);
+  padding: 0 6px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 500px) {
+  .auth-card {
+    width: 95%;
+    padding: 30px;
+  }
+}

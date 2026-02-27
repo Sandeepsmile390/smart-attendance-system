@@ -1,0 +1,141 @@
+/* ================================
+   MODERN GLASS NAVBAR
+================================== */
+.custom-navbar {
+  background: #1a1f25;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 18px 0;
+  transition: all 0.35s ease;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1 solid #1ec2eb;
+  min-height: 10vh;
+}
+
+.custom-navbar.scrolled {
+  background: rgba(20, 24, 30, 0.95);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ================================
+   BRAND (GRADIENT TEXT)
+================================== */
+.brand-logo {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #1ec2eb, #4fd9ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: 0.4s ease;
+}
+
+.brand-logo:hover {
+  transform: scale(1.05);
+}
+
+/* ================================
+   NAV LINKS
+================================== */
+.nav-hover {
+  color: #d1d5db !important;
+  font-weight: 500;
+  margin-left: 32px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Animated underline */
+.nav-hover::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, #1ec2eb, #4fd9ff);
+  transition: width 0.3s ease;
+}
+
+.nav-hover:hover {
+  color: #ffffff !important;
+}
+
+.nav-hover:hover::after {
+  width: 100%;
+}
+
+/* ACTIVE LINK */
+.active-link {
+  color: #1ec2eb !important;
+}
+
+/* ================================
+   MODERN BUTTON
+================================== */
+.btn-gradient {
+  background: linear-gradient(135deg, #1ec2eb, #4fd9ff);
+  color: #1a1f25 !important;
+  padding: 9px 26px;
+  border-radius: 50px;
+  font-weight: 600;
+  border: none;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 15px rgba(30, 194, 235, 0.3);
+}
+
+.btn-gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(30, 194, 235, 0.5);
+}
+
+/* ================================
+   TOGGLER
+================================== */
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ================================
+   OFFCANVAS MODERN STYLE
+================================== */
+.custom-offcanvas {
+  background: linear-gradient(160deg, #1a1f25, #11161c);
+  color: #ffffff;
+  width: 300px;
+  backdrop-filter: blur(20px);
+}
+
+.offcanvas-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.offcanvas-body .nav-hover {
+  margin-left: 0;
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+}
+
+.offcanvas-body .btn-gradient {
+  margin-top: 10px;
+  width: 100%;
+}
+
+/* ================================
+   MOBILE IMPROVEMENTS
+================================== */
+@media (max-width: 991px) {
+  .nav-hover {
+    margin-left: 0;
+  }
+}

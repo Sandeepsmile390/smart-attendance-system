@@ -1,0 +1,1288 @@
+import { useState, useEffect, useRef } from "react";
+
+// ─── BOOTSTRAP via CDN (injected once) ───────────────────────────────────────
+const BootstrapLoader = () => {
+  useEffect(() => {
+    if (!document.getElementById("bs-css")) {
+      const link = document.createElement("link");
+      link.id = "bs-css";
+      link.rel = "stylesheet";
+      link.href = "https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css";
+      document.head.appendChild(link);
+    }
+    if (!document.getElementById("bs-icons")) {
+      const link2 = document.createElement("link");
+      link2.id = "bs-icons";
+      link2.rel = "stylesheet";
+      link2.href = "https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css";
+      document.head.appendChild(link2);
+    }
+    if (!document.getElementById("syne-font")) {
+      const link3 = document.createElement("link");
+      link3.id = "syne-font";
+      link3.rel = "stylesheet";
+      link3.href = "https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap";
+      document.head.appendChild(link3);
+    }
+  }, []);
+  return null;
+};
+
+// ─── THEME TOKENS ─────────────────────────────────────────────────────────────
+const T = {
+  bg:       "#1a1f25",
+  bgCard:   "#1e2530",
+  bgPanel:  "#232c38",
+  border:   "#2a3444",
+  accent:   "#1ec2eb",
+  accentD:  "#17a3c7",
+  accentGl: "rgba(30,194,235,0.12)",
+  text:     "#e8eef5",
+  muted:    "#6b7e96",
+  green:    "#22c55e",
+  red:      "#ef4444",
+  yellow:   "#f59e0b",
+  purple:   "#a78bfa",
+};
+
+// ─── GLOBAL STYLES ────────────────────────────────────────────────────────────
+const globalCSS = `
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+  * { box-sizing: border-box; }
+
+  body, #root {
+    background: ${T.bg} !important;
+    color: ${T.text} !important;
+    font-family: 'Syne', sans-serif !important;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: ${T.bg}; }
+  ::-webkit-scrollbar-thumb { background: ${T.border}; border-radius: 4px; }
+
+  .sat-card {
+    background: ${T.bgCard};
+    border: 1px solid ${T.border};
+    border-radius: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .sat-card:hover { border-color: ${T.accent}33; }
+
+  .sat-sidebar {
+    background: ${T.bgCard};
+    border-right: 1px solid ${T.border};
+    min-height: 100vh;
+    width: 240px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+  }
+
+  .sat-topbar {
+    background: ${T.bgCard}cc;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid ${T.border};
+    height: 64px;
+    position: fixed;
+    top: 0; right: 0;
+    left: 240px;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    justify-content: space-between;
+  }
+
+  .sat-main {
+    margin-left: 240px;
+    padding-top: 64px;
+    min-height: 100vh;
+    background: ${T.bg};
+  }
+
+  .sat-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: ${T.muted};
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.15s;
+    margin: 2px 12px;
+    border: 1px solid transparent;
+    text-decoration: none;
+  }
+
+  .sat-nav-item:hover {
+    background: ${T.bgPanel};
+    color: ${T.text};
+  }
+
+  .sat-nav-item.active {
+    background: ${T.accentGl};
+    color: ${T.accent};
+    border-color: ${T.accent}33;
+  }
+
+  .sat-nav-item.active i { color: ${T.accent}; }
+
+  .sat-btn {
+    background: ${T.accent};
+    color: #0a1520;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 20px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .sat-btn:hover {
+    background: ${T.accentD};
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px ${T.accent}44;
+  }
+
+  .sat-btn-ghost {
+    background: ${T.bgPanel};
+    color: ${T.text};
+    border: 1px solid ${T.border};
+    border-radius: 9px;
+    padding: 8px 18px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .sat-btn-ghost:hover {
+    border-color: ${T.accent}66;
+    color: ${T.accent};
+  }
+
+  .sat-stat-card {
+    background: ${T.bgCard};
+    border: 1px solid ${T.border};
+    border-radius: 14px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+
+  .sat-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  .sat-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .sat-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .sat-table th {
+    background: ${T.bgPanel};
+    color: ${T.muted};
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    border-bottom: 1px solid ${T.border};
+    font-weight: 500;
+  }
+
+  .sat-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid ${T.border}66;
+    font-size: 13.5px;
+    color: ${T.text};
+    vertical-align: middle;
+  }
+
+  .sat-table tr:last-child td { border-bottom: none; }
+  .sat-table tbody tr:hover td { background: ${T.bgPanel}88; }
+
+  .badge-present { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.25); padding: 3px 11px; border-radius: 20px; font-size: 11px; font-weight: 700; font-family: 'DM Mono', monospace; }
+  .badge-absent  { background: rgba(239,68,68,0.12);  color: #ef4444; border: 1px solid rgba(239,68,68,0.25);  padding: 3px 11px; border-radius: 20px; font-size: 11px; font-weight: 700; font-family: 'DM Mono', monospace; }
+  .badge-late    { background: rgba(245,158,11,0.12); color: #f59e0b; border: 1px solid rgba(245,158,11,0.25); padding: 3px 11px; border-radius: 20px; font-size: 11px; font-weight: 700; font-family: 'DM Mono', monospace; }
+
+  .sat-input {
+    background: ${T.bgPanel};
+    border: 1px solid ${T.border};
+    color: ${T.text};
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13.5px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .sat-input:focus { border-color: ${T.accent}88; box-shadow: 0 0 0 3px ${T.accentGl}; }
+  .sat-input::placeholder { color: ${T.muted}; }
+
+  .sat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: ${T.muted};
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+    display: block;
+  }
+
+  .pulse-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: ${T.green};
+    display: inline-block;
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+    50% { opacity: 0.8; box-shadow: 0 0 0 5px rgba(34,197,94,0); }
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-enter { animation: fadeSlideIn 0.35s ease both; }
+
+  .alert-item {
+    background: ${T.bgPanel};
+    border: 1px solid ${T.border};
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+  }
+
+  .alert-item:hover { border-color: ${T.accent}44; }
+
+  .camera-placeholder {
+    background: ${T.bgPanel};
+    border: 2px dashed ${T.border};
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 280px;
+    color: ${T.muted};
+    transition: all 0.2s;
+  }
+
+  .camera-placeholder.scanning {
+    border-color: ${T.accent};
+    box-shadow: 0 0 30px ${T.accentGl};
+  }
+
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, ${T.accent}, transparent);
+    animation: scanMove 2s ease-in-out infinite;
+  }
+
+  @keyframes scanMove {
+    0%   { top: 10%; }
+    50%  { top: 88%; }
+    100% { top: 10%; }
+  }
+
+  .mini-chart-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 60px;
+  }
+
+  .mini-bar {
+    flex: 1;
+    background: ${T.accentGl};
+    border-radius: 4px 4px 0 0;
+    border: 1px solid ${T.accent}33;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .mini-bar:hover { background: ${T.accent}44; }
+
+  .login-bg {
+    min-height: 100vh;
+    background: ${T.bg};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-bg::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, ${T.accentGl}, transparent),
+      radial-gradient(ellipse 40% 60% at 80% 20%, rgba(167,139,250,0.06), transparent);
+    pointer-events: none;
+  }
+
+  .grid-pattern {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(${T.border}44 1px, transparent 1px),
+      linear-gradient(90deg, ${T.border}44 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .progress-bar-custom {
+    height: 6px;
+    background: ${T.bgPanel};
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, ${T.accent}, ${T.accentD});
+    transition: width 0.8s ease;
+  }
+
+  .topbar-search {
+    background: ${T.bgPanel};
+    border: 1px solid ${T.border};
+    border-radius: 9px;
+    padding: 7px 14px 7px 36px;
+    color: ${T.text};
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    width: 240px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .topbar-search:focus { border-color: ${T.accent}66; }
+
+  .notification-badge {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: ${T.red};
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    font-size: 9px;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+
+  .profile-avatar-lg {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, ${T.accent}33, ${T.purple}33);
+    border: 3px solid ${T.accent}44;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: ${T.accent};
+  }
+
+  .upload-zone {
+    background: ${T.bgPanel};
+    border: 2px dashed ${T.border};
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .upload-zone:hover {
+    border-color: ${T.accent}88;
+    background: ${T.accentGl};
+  }
+
+  select.sat-input option { background: ${T.bgCard}; }
+
+  @media (max-width: 768px) {
+    .sat-sidebar { transform: translateX(-100%); }
+    .sat-sidebar.open { transform: translateX(0); }
+    .sat-main { margin-left: 0; }
+    .sat-topbar { left: 0; }
+  }
+`;
+
+// ─── MOCK DATA ─────────────────────────────────────────────────────────────────
+const MOCK_ATTENDANCE = [
+  { id:"E001", name:"Om Debasish",     dept:"CSE",  time:"09:02 AM", status:"present", confidence:"98.4%" },
+  { id:"E002", name:"Sandeep Kumar",   dept:"CSE",  time:"09:18 AM", status:"late",    confidence:"97.1%" },
+  { id:"E003", name:"Yash Mishra",     dept:"CSE",  time:"—",        status:"absent",  confidence:"—" },
+  { id:"E004", name:"Rohit Kumar",     dept:"CSE",  time:"08:55 AM", status:"present", confidence:"99.2%" },
+  { id:"E005", name:"Prince Raza",     dept:"CSE",  time:"09:01 AM", status:"present", confidence:"96.8%" },
+  { id:"E006", name:"Priya Sharma",    dept:"IT",   time:"08:50 AM", status:"present", confidence:"98.0%" },
+  { id:"E007", name:"Arjun Mehta",     dept:"IT",   time:"—",        status:"absent",  confidence:"—" },
+  { id:"E008", name:"Sneha Patel",     dept:"DS",   time:"09:05 AM", status:"present", confidence:"97.5%" },
+];
+
+const MOCK_ALERTS = [
+  { id:1, type:"unknown",   icon:"bi-person-x-fill",      color:T.red,    title:"Unknown Face Detected",        desc:"Gate 1 · 09:14 AM · Snapshot saved", time:"2 min ago" },
+  { id:2, type:"spoof",     icon:"bi-shield-exclamation", color:T.yellow, title:"Spoof Attempt Blocked",        desc:"Classroom B · Photo attack detected", time:"15 min ago" },
+  { id:3, type:"absent",    icon:"bi-bell-fill",          color:T.purple, title:"Absent Alert — Yash Mishra",   desc:"Not checked in by 10:00 AM cutoff",  time:"42 min ago" },
+  { id:4, type:"conn",      icon:"bi-wifi-off",           color:T.muted,  title:"Connection Lost — Device M07",  desc:"Re-authentication triggered",        time:"1 hr ago" },
+];
+
+const WEEK_DATA = [72,85,68,91,88,76,94];
+const WEEK_DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+// ─── COMPONENTS ───────────────────────────────────────────────────────────────
+
+function MiniBarChart({ data, days }) {
+  const max = Math.max(...data);
+  return (
+    <div>
+      <div className="mini-chart-bar">
+        {data.map((v, i) => (
+          <div key={i} className="mini-bar" style={{ height: `${(v/max)*100}%` }}
+            title={`${days[i]}: ${v}%`} />
+        ))}
+      </div>
+      <div style={{ display:"flex", gap:4, marginTop:4 }}>
+        {days.map((d,i) => (
+          <div key={i} style={{ flex:1, textAlign:"center", fontSize:9, color:T.muted, fontFamily:"DM Mono" }}>{d}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ icon, label, value, sub, color, accent }) {
+  return (
+    <div className="sat-stat-card" style={{ "--accent": color }}>
+      <div style={{ position:"absolute", top:0, left:0, right:0, height:3, background:`linear-gradient(90deg, ${color}, transparent)`, borderRadius:"14px 14px 0 0" }} />
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:14 }}>
+        <div style={{ width:40, height:40, borderRadius:10, background:`${color}18`, border:`1px solid ${color}33`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:18, color }}>
+          <i className={icon} />
+        </div>
+        <div style={{ fontSize:10, color:T.muted, fontFamily:"DM Mono", letterSpacing:1 }}>{sub}</div>
+      </div>
+      <div style={{ fontSize:32, fontWeight:800, color:T.text, lineHeight:1 }}>{value}</div>
+      <div style={{ fontSize:12, color:T.muted, marginTop:6, fontWeight:600 }}>{label}</div>
+    </div>
+  );
+}
+
+// ─── PAGE: LOGIN ──────────────────────────────────────────────────────────────
+function LoginPage({ onLogin }) {
+  const [email, setEmail] = useState("admin@teamelite.ai");
+  const [pass, setPass]   = useState("••••••••");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = () => {
+    setLoading(true);
+    setTimeout(() => { setLoading(false); onLogin(); }, 1400);
+  };
+
+  return (
+    <div className="login-bg">
+      <div className="grid-pattern" />
+      <div style={{ position:"relative", zIndex:1, width:"100%", maxWidth:440, padding:"0 20px" }}>
+        {/* Logo */}
+        <div style={{ textAlign:"center", marginBottom:36 }}>
+          <div style={{ display:"inline-flex", alignItems:"center", gap:12, marginBottom:14 }}>
+            <div style={{ width:46, height:46, borderRadius:12, background:T.accentGl, border:`1.5px solid ${T.accent}66`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:22, color:T.accent }}>
+              <i className="bi bi-person-bounding-box" />
+            </div>
+            <div>
+              <div style={{ fontWeight:800, fontSize:20, color:T.text, letterSpacing:0.5 }}>SmartAttend</div>
+              <div style={{ fontSize:10, color:T.muted, fontFamily:"DM Mono", letterSpacing:2 }}>TEAM ELITE · PS-1-005</div>
+            </div>
+          </div>
+          <div style={{ fontSize:13, color:T.muted }}>Sign in to your admin dashboard</div>
+        </div>
+
+        <div className="sat-card" style={{ padding:32 }}>
+          <div style={{ marginBottom:20 }}>
+            <label className="sat-label">Email Address</label>
+            <div style={{ position:"relative" }}>
+              <i className="bi bi-envelope" style={{ position:"absolute", left:13, top:"50%", transform:"translateY(-50%)", color:T.muted, fontSize:14 }} />
+              <input className="sat-input" style={{ paddingLeft:36 }} value={email} onChange={e=>setEmail(e.target.value)} />
+            </div>
+          </div>
+          <div style={{ marginBottom:24 }}>
+            <label className="sat-label">Password</label>
+            <div style={{ position:"relative" }}>
+              <i className="bi bi-lock" style={{ position:"absolute", left:13, top:"50%", transform:"translateY(-50%)", color:T.muted, fontSize:14 }} />
+              <input className="sat-input" style={{ paddingLeft:36 }} type="password" value={pass} onChange={e=>setPass(e.target.value)} />
+            </div>
+          </div>
+
+          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:22 }}>
+            <label style={{ display:"flex", alignItems:"center", gap:8, fontSize:13, color:T.muted, cursor:"pointer" }}>
+              <input type="checkbox" defaultChecked style={{ accentColor:T.accent }} />
+              Remember me
+            </label>
+            <span style={{ fontSize:12, color:T.accent, cursor:"pointer" }}>Forgot password?</span>
+          </div>
+
+          <button className="sat-btn" style={{ width:"100%", justifyContent:"center", padding:"12px 20px", fontSize:14 }}
+            onClick={handleLogin} disabled={loading}>
+            {loading ? <><i className="bi bi-arrow-repeat" style={{ animation:"spin 0.8s linear infinite" }} /> Authenticating...</> : <><i className="bi bi-shield-check" /> Sign In</>}
+          </button>
+
+          <div style={{ marginTop:20, padding:14, background:T.bgPanel, borderRadius:10, border:`1px solid ${T.border}`, fontSize:12, color:T.muted }}>
+            <i className="bi bi-info-circle" style={{ color:T.accent, marginRight:6 }} />
+            Demo: Any credentials work · Face auth available at gate
+          </div>
+        </div>
+
+        <div style={{ textAlign:"center", marginTop:20, fontSize:12, color:T.muted }}>
+          Gandhi Engineering College · Hackathon PS-1-005
+        </div>
+      </div>
+      <style>{`@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }`}</style>
+    </div>
+  );
+}
+
+// ─── PAGE: DASHBOARD ──────────────────────────────────────────────────────────
+function DashboardPage() {
+  const present = MOCK_ATTENDANCE.filter(a=>a.status==="present").length;
+  const absent  = MOCK_ATTENDANCE.filter(a=>a.status==="absent").length;
+  const late    = MOCK_ATTENDANCE.filter(a=>a.status==="late").length;
+  const total   = MOCK_ATTENDANCE.length;
+
+  return (
+    <div className="page-enter" style={{ padding:"28px 28px 40px" }}>
+      {/* Page header */}
+      <div style={{ marginBottom:28 }}>
+        <div style={{ fontSize:22, fontWeight:800, color:T.text }}>Dashboard Overview</div>
+        <div style={{ fontSize:13, color:T.muted, marginTop:3 }}>
+          <span className="pulse-dot" />
+          Live · {new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+        </div>
+      </div>
+
+      {/* Stat cards */}
+      <div className="row g-3 mb-4">
+        {[
+          { icon:"bi-people-fill",      label:"Total Registered",   value:total,                    sub:"All users",         color:T.accent  },
+          { icon:"bi-check-circle-fill",label:"Present Today",      value:present,                  sub:`${Math.round(present/total*100)}% rate`, color:T.green  },
+          { icon:"bi-x-circle-fill",    label:"Absent Today",       value:absent,                   sub:"Alerts sent",       color:T.red     },
+          { icon:"bi-clock-history",    label:"Late Arrivals",      value:late,                     sub:"After 9:00 AM",     color:T.yellow  },
+        ].map((s,i)=>(
+          <div className="col-6 col-lg-3" key={i}>
+            <StatCard {...s} />
+          </div>
+        ))}
+      </div>
+
+      <div className="row g-3 mb-4">
+        {/* Weekly chart */}
+        <div className="col-12 col-lg-5">
+          <div className="sat-card" style={{ padding:22, height:"100%" }}>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
+              <div>
+                <div style={{ fontWeight:700, fontSize:14 }}>Weekly Attendance</div>
+                <div style={{ fontSize:11, color:T.muted }}>This week average</div>
+              </div>
+              <div style={{ fontFamily:"DM Mono", fontSize:22, fontWeight:700, color:T.accent }}>82%</div>
+            </div>
+            <MiniBarChart data={WEEK_DATA} days={WEEK_DAYS} />
+          </div>
+        </div>
+
+        {/* Dept breakdown */}
+        <div className="col-12 col-lg-4">
+          <div className="sat-card" style={{ padding:22, height:"100%" }}>
+            <div style={{ fontWeight:700, fontSize:14, marginBottom:16 }}>By Department</div>
+            {[
+              { dept:"CSE", val:87, color:T.accent },
+              { dept:"IT",  val:72, color:T.green  },
+              { dept:"DS",  val:94, color:T.purple },
+            ].map(d=>(
+              <div key={d.dept} style={{ marginBottom:14 }}>
+                <div style={{ display:"flex", justifyContent:"space-between", fontSize:12, marginBottom:4 }}>
+                  <span style={{ color:T.text, fontWeight:600 }}>{d.dept}</span>
+                  <span style={{ color:d.color, fontFamily:"DM Mono" }}>{d.val}%</span>
+                </div>
+                <div className="progress-bar-custom">
+                  <div className="progress-fill" style={{ width:`${d.val}%`, background:`linear-gradient(90deg, ${d.color}, ${d.color}aa)` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Quick alerts */}
+        <div className="col-12 col-lg-3">
+          <div className="sat-card" style={{ padding:22, height:"100%" }}>
+            <div style={{ fontWeight:700, fontSize:14, marginBottom:14 }}>Recent Alerts</div>
+            {MOCK_ALERTS.slice(0,3).map(a=>(
+              <div key={a.id} style={{ display:"flex", gap:10, marginBottom:12, alignItems:"flex-start" }}>
+                <div style={{ width:30, height:30, borderRadius:8, background:`${a.color}18`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:13, color:a.color, flexShrink:0 }}>
+                  <i className={a.icon} />
+                </div>
+                <div>
+                  <div style={{ fontSize:12, fontWeight:700, color:T.text }}>{a.title}</div>
+                  <div style={{ fontSize:10, color:T.muted }}>{a.time}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Recent attendance table */}
+      <div className="sat-card" style={{ overflow:"hidden" }}>
+        <div style={{ padding:"18px 22px", borderBottom:`1px solid ${T.border}`, display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+          <div style={{ fontWeight:700, fontSize:14 }}>Today's Attendance Log</div>
+          <button className="sat-btn-ghost" style={{ fontSize:12, padding:"6px 14px" }}>
+            <i className="bi bi-download" /> Export CSV
+          </button>
+        </div>
+        <div style={{ overflowX:"auto" }}>
+          <table className="sat-table">
+            <thead>
+              <tr>
+                <th>Employee</th><th>Department</th><th>Check-In</th><th>Confidence</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MOCK_ATTENDANCE.map(r=>(
+                <tr key={r.id}>
+                  <td>
+                    <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+                      <div className="avatar" style={{ background:T.accentGl, color:T.accent }}>
+                        {r.name.split(" ").map(n=>n[0]).join("").slice(0,2)}
+                      </div>
+                      <div>
+                        <div style={{ fontWeight:600 }}>{r.name}</div>
+                        <div style={{ fontSize:11, color:T.muted, fontFamily:"DM Mono" }}>{r.id}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style={{ color:T.muted }}>{r.dept}</td>
+                  <td style={{ fontFamily:"DM Mono", fontSize:12 }}>{r.time}</td>
+                  <td style={{ fontFamily:"DM Mono", fontSize:12, color:r.confidence==="—"?T.muted:T.green }}>{r.confidence}</td>
+                  <td><span className={`badge-${r.status}`}>{r.status.toUpperCase()}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── PAGE: ATTENDANCE RECORDS ─────────────────────────────────────────────────
+function AttendancePage() {
+  const [filter, setFilter] = useState("all");
+  const [search, setSearch] = useState("");
+
+  const filtered = MOCK_ATTENDANCE.filter(r => {
+    const matchStatus = filter==="all" || r.status===filter;
+    const matchSearch = r.name.toLowerCase().includes(search.toLowerCase()) || r.id.toLowerCase().includes(search.toLowerCase());
+    return matchStatus && matchSearch;
+  });
+
+  return (
+    <div className="page-enter" style={{ padding:"28px 28px 40px" }}>
+      <div style={{ marginBottom:24 }}>
+        <div style={{ fontSize:22, fontWeight:800 }}>Attendance Records</div>
+        <div style={{ fontSize:13, color:T.muted, marginTop:3 }}>Full log — filter, search and export</div>
+      </div>
+
+      {/* Filters */}
+      <div className="sat-card" style={{ padding:18, marginBottom:20 }}>
+        <div style={{ display:"flex", flexWrap:"wrap", gap:12, alignItems:"center" }}>
+          <div style={{ position:"relative", flex:1, minWidth:200 }}>
+            <i className="bi bi-search" style={{ position:"absolute", left:12, top:"50%", transform:"translateY(-50%)", color:T.muted }} />
+            <input className="sat-input" style={{ paddingLeft:36 }} placeholder="Search by name or ID..."
+              value={search} onChange={e=>setSearch(e.target.value)} />
+          </div>
+          {["all","present","absent","late"].map(f=>(
+            <button key={f} onClick={()=>setFilter(f)}
+              className={filter===f ? "sat-btn" : "sat-btn-ghost"}
+              style={{ padding:"8px 16px", fontSize:12 }}>
+              {f.charAt(0).toUpperCase()+f.slice(1)}
+            </button>
+          ))}
+          <button className="sat-btn-ghost" style={{ fontSize:12 }}>
+            <i className="bi bi-calendar3" /> Date Range
+          </button>
+          <button className="sat-btn" style={{ fontSize:12 }}>
+            <i className="bi bi-download" /> Export
+          </button>
+        </div>
+      </div>
+
+      <div className="sat-card" style={{ overflow:"hidden" }}>
+        <div style={{ overflowX:"auto" }}>
+          <table className="sat-table">
+            <thead>
+              <tr>
+                <th>Employee</th><th>Department</th><th>Date</th><th>Check-In</th><th>Check-Out</th><th>Hours</th><th>Confidence</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.length === 0 ? (
+                <tr><td colSpan={9} style={{ textAlign:"center", padding:40, color:T.muted }}>No records found</td></tr>
+              ) : filtered.map(r=>(
+                <tr key={r.id}>
+                  <td>
+                    <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+                      <div className="avatar" style={{ background:T.accentGl, color:T.accent }}>
+                        {r.name.split(" ").map(n=>n[0]).join("").slice(0,2)}
+                      </div>
+                      <div>
+                        <div style={{ fontWeight:600 }}>{r.name}</div>
+                        <div style={{ fontSize:11, color:T.muted, fontFamily:"DM Mono" }}>{r.id}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style={{ color:T.muted }}>{r.dept}</td>
+                  <td style={{ fontFamily:"DM Mono", fontSize:12 }}>23 Feb 2026</td>
+                  <td style={{ fontFamily:"DM Mono", fontSize:12 }}>{r.time}</td>
+                  <td style={{ fontFamily:"DM Mono", fontSize:12, color:T.muted }}>{r.status==="absent"?"—":"06:15 PM"}</td>
+                  <td style={{ fontFamily:"DM Mono", fontSize:12, color:T.accent }}>{r.status==="absent"?"—":"9h 13m"}</td>
+                  <td style={{ fontFamily:"DM Mono", fontSize:12, color:r.confidence==="—"?T.muted:T.green }}>{r.confidence}</td>
+                  <td><span className={`badge-${r.status}`}>{r.status.toUpperCase()}</span></td>
+                  <td>
+                    <button className="sat-btn-ghost" style={{ padding:"4px 10px", fontSize:11 }}>
+                      <i className="bi bi-pencil" />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ padding:"12px 20px", borderTop:`1px solid ${T.border}`, fontSize:12, color:T.muted }}>
+          Showing {filtered.length} of {MOCK_ATTENDANCE.length} records
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── PAGE: REGISTER FACE ──────────────────────────────────────────────────────
+function RegisterPage() {
+  const [scanning, setScanning] = useState(false);
+  const [captured, setCaptured] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [form, setForm] = useState({ name:"", id:"", dept:"CSE", role:"employee", email:"" });
+
+  const startScan = () => {
+    setScanning(true);
+    setCaptured(false);
+    setProgress(0);
+    let p = 0;
+    const iv = setInterval(()=>{
+      p += 7;
+      setProgress(p);
+      if(p >= 100) { clearInterval(iv); setScanning(false); setCaptured(true); }
+    }, 180);
+  };
+
+  return (
+    <div className="page-enter" style={{ padding:"28px 28px 40px" }}>
+      <div style={{ marginBottom:24 }}>
+        <div style={{ fontSize:22, fontWeight:800 }}>Register New Face</div>
+        <div style={{ fontSize:13, color:T.muted, marginTop:3 }}>Enroll a new employee or student into the system</div>
+      </div>
+
+      <div className="row g-4">
+        {/* Camera panel */}
+        <div className="col-12 col-lg-5">
+          <div className="sat-card" style={{ padding:22 }}>
+            <div style={{ fontWeight:700, fontSize:14, marginBottom:16 }}>
+              <i className="bi bi-camera-video" style={{ color:T.accent, marginRight:8 }} />
+              Face Capture
+            </div>
+
+            <div className={`camera-placeholder ${scanning?"scanning":""}`} style={{ position:"relative" }}>
+              {scanning && <div className="scan-line" />}
+              {captured ? (
+                <div style={{ textAlign:"center" }}>
+                  <div style={{ fontSize:50, marginBottom:12 }}>🎯</div>
+                  <div style={{ color:T.green, fontWeight:700 }}>Face Captured!</div>
+                  <div style={{ fontSize:12, color:T.muted, marginTop:4 }}>128-dim embedding generated</div>
+                </div>
+              ) : scanning ? (
+                <div style={{ textAlign:"center" }}>
+                  <i className="bi bi-person-bounding-box" style={{ fontSize:48, color:T.accent }} />
+                  <div style={{ color:T.accent, fontWeight:700, marginTop:10 }}>Scanning...</div>
+                  <div style={{ fontSize:12, color:T.muted, marginTop:4 }}>Hold still · Looking for face</div>
+                </div>
+              ) : (
+                <div style={{ textAlign:"center" }}>
+                  <i className="bi bi-camera" style={{ fontSize:48, color:T.muted }} />
+                  <div style={{ color:T.muted, fontWeight:600, marginTop:10 }}>Camera ready</div>
+                  <div style={{ fontSize:12, color:T.muted, marginTop:4 }}>Click Start Capture below</div>
+                </div>
+              )}
+            </div>
+
+            {scanning && (
+              <div style={{ marginTop:14 }}>
+                <div style={{ display:"flex", justifyContent:"space-between", fontSize:11, color:T.muted, marginBottom:6 }}>
+                  <span>Processing face embeddings</span>
+                  <span style={{ fontFamily:"DM Mono", color:T.accent }}>{progress}%</span>
+                </div>
+                <div className="progress-bar-custom" style={{ height:8 }}>
+                  <div className="progress-fill" style={{ width:`${progress}%` }} />
+                </div>
+              </div>
+            )}
+
+            <div style={{ display:"flex", gap:10, marginTop:16 }}>
+              <button className="sat-btn" style={{ flex:1, justifyContent:"center" }} onClick={startScan} disabled={scanning}>
+                <i className="bi bi-camera" /> {scanning?"Scanning...":"Start Capture"}
+              </button>
+              {captured && (
+                <button className="sat-btn-ghost" onClick={()=>{ setCaptured(false); setProgress(0); }}>
+                  <i className="bi bi-arrow-counterclockwise" /> Retake
+                </button>
+              )}
+            </div>
+
+            {captured && (
+              <div style={{ marginTop:14, padding:12, background:`${T.green}11`, border:`1px solid ${T.green}33`, borderRadius:10, fontSize:12 }}>
+                <i className="bi bi-check-circle-fill" style={{ color:T.green, marginRight:6 }} />
+                <strong style={{ color:T.green }}>Face embedding ready</strong> — 128-dimensional vector generated
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Form panel */}
+        <div className="col-12 col-lg-7">
+          <div className="sat-card" style={{ padding:22 }}>
+            <div style={{ fontWeight:700, fontSize:14, marginBottom:20 }}>
+              <i className="bi bi-person-plus" style={{ color:T.accent, marginRight:8 }} />
+              User Information
+            </div>
+
+            <div className="row g-3">
+              <div className="col-12 col-md-6">
+                <label className="sat-label">Full Name</label>
+                <input className="sat-input" placeholder="e.g. Om Debasish"
+                  value={form.name} onChange={e=>setForm({...form,name:e.target.value})} />
+              </div>
+              <div className="col-12 col-md-6">
+                <label className="sat-label">Employee / Student ID</label>
+                <input className="sat-input" placeholder="e.g. E001 or S001"
+                  value={form.id} onChange={e=>setForm({...form,id:e.target.value})} />
+              </div>
+              <div className="col-12 col-md-6">
+                <label className="sat-label">Department</label>
+                <select className="sat-input" value={form.dept} onChange={e=>setForm({...form,dept:e.target.value})}>
+                  <option>CSE</option><option>CSE(DS)</option><option>IT</option><option>ECE</option><option>HR</option><option>Operations</option>
+                </select>
+              </div>
+              <div className="col-12 col-md-6">
+                <label className="sat-label">Role</label>
+                <select className="sat-input" value={form.role} onChange={e=>setForm({...form,role:e.target.value})}>
+                  <option value="employee">Employee</option>
+                  <option value="student">Student</option>
+                  <option value="teacher">Teacher / Faculty</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+              <div className="col-12">
+                <label className="sat-label">Email Address</label>
+                <input className="sat-input" placeholder="email@example.com" type="email"
+                  value={form.email} onChange={e=>setForm({...form,email:e.target.value})} />
+              </div>
+              <div className="col-12">
+                <label className="sat-label">Profile Photo (Optional)</label>
+                <div className="upload-zone">
+                  <i className="bi bi-cloud-upload" style={{ fontSize:28, color:T.muted, marginBottom:8 }} />
+                  <div style={{ fontSize:13, color:T.muted }}>Drag & drop or click to upload</div>
+                  <div style={{ fontSize:11, color:T.muted, marginTop:4 }}>JPG, PNG up to 5MB</div>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ marginTop:24, paddingTop:20, borderTop:`1px solid ${T.border}`, display:"flex", gap:12 }}>
+              <button className="sat-btn" style={{ flex:1, justifyContent:"center", padding:"12px" }}
+                disabled={!captured}>
+                <i className="bi bi-person-check-fill" /> Register Employee
+              </button>
+              <button className="sat-btn-ghost">Cancel</button>
+            </div>
+
+            {!captured && (
+              <div style={{ marginTop:12, fontSize:12, color:T.yellow }}>
+                <i className="bi bi-exclamation-triangle" style={{ marginRight:5 }} />
+                Please capture face before submitting
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── PAGE: ALERTS ─────────────────────────────────────────────────────────────
+function AlertsPage() {
+  const [alerts, setAlerts] = useState(MOCK_ALERTS);
+
+  const resolve = id => setAlerts(prev => prev.filter(a=>a.id!==id));
+
+  return (
+    <div className="page-enter" style={{ padding:"28px 28px 40px" }}>
+      <div style={{ marginBottom:24, display:"flex", justifyContent:"space-between", alignItems:"flex-start" }}>
+        <div>
+          <div style={{ fontSize:22, fontWeight:800 }}>Alerts & Notifications</div>
+          <div style={{ fontSize:13, color:T.muted, marginTop:3 }}>{alerts.length} unresolved alerts</div>
+        </div>
+        <button className="sat-btn-ghost" style={{ fontSize:12 }} onClick={()=>setAlerts([])}>
+          <i className="bi bi-check2-all" /> Mark All Resolved
+        </button>
+      </div>
+
+      {/* Alert type filter chips */}
+      <div style={{ display:"flex", gap:8, marginBottom:20, flexWrap:"wrap" }}>
+        {[
+          {label:"Unknown Face", color:T.red,    icon:"bi-person-x-fill"},
+          {label:"Spoof Attempt",color:T.yellow, icon:"bi-shield-exclamation"},
+          {label:"Absent",       color:T.purple, icon:"bi-bell-fill"},
+          {label:"Connection",   color:T.muted,  icon:"bi-wifi-off"},
+        ].map(c=>(
+          <div key={c.label} style={{ padding:"5px 14px", borderRadius:20, background:`${c.color}11`, border:`1px solid ${c.color}33`, fontSize:12, color:c.color, fontWeight:600, cursor:"pointer", display:"flex", alignItems:"center", gap:6 }}>
+            <i className={c.icon} /> {c.label}
+          </div>
+        ))}
+      </div>
+
+      {alerts.length === 0 ? (
+        <div className="sat-card" style={{ padding:60, textAlign:"center" }}>
+          <i className="bi bi-check-circle" style={{ fontSize:48, color:T.green, marginBottom:14 }} />
+          <div style={{ fontSize:16, fontWeight:700, color:T.text }}>All Clear!</div>
+          <div style={{ fontSize:13, color:T.muted, marginTop:6 }}>No unresolved alerts</div>
+        </div>
+      ) : alerts.map(a=>(
+        <div className="alert-item" key={a.id}>
+          <div style={{ width:42, height:42, borderRadius:10, background:`${a.color}18`, border:`1px solid ${a.color}33`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:18, color:a.color, flexShrink:0 }}>
+            <i className={a.icon} />
+          </div>
+          <div style={{ flex:1 }}>
+            <div style={{ fontWeight:700, fontSize:14 }}>{a.title}</div>
+            <div style={{ fontSize:12, color:T.muted, marginTop:3 }}>{a.desc}</div>
+          </div>
+          <div style={{ textAlign:"right", flexShrink:0 }}>
+            <div style={{ fontSize:11, color:T.muted, marginBottom:8, fontFamily:"DM Mono" }}>{a.time}</div>
+            <div style={{ display:"flex", gap:8 }}>
+              <button className="sat-btn-ghost" style={{ fontSize:11, padding:"4px 12px" }}>
+                <i className="bi bi-eye" /> Review
+              </button>
+              <button className="sat-btn" style={{ fontSize:11, padding:"4px 12px" }} onClick={()=>resolve(a.id)}>
+                <i className="bi bi-check" /> Resolve
+              </button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ─── PAGE: PROFILE ────────────────────────────────────────────────────────────
+function ProfilePage() {
+  return (
+    <div className="page-enter" style={{ padding:"28px 28px 40px" }}>
+      <div style={{ marginBottom:24 }}>
+        <div style={{ fontSize:22, fontWeight:800 }}>My Profile</div>
+        <div style={{ fontSize:13, color:T.muted, marginTop:3 }}>Manage your account settings</div>
+      </div>
+
+      <div className="row g-4">
+        <div className="col-12 col-lg-4">
+          <div className="sat-card" style={{ padding:28, textAlign:"center" }}>
+            <div style={{ display:"flex", justifyContent:"center", marginBottom:16 }}>
+              <div className="profile-avatar-lg">OD</div>
+            </div>
+            <div style={{ fontWeight:800, fontSize:18 }}>Om Debasish</div>
+            <div style={{ fontSize:12, color:T.accent, marginTop:4, fontFamily:"DM Mono" }}>ADMIN · E001</div>
+            <div style={{ fontSize:12, color:T.muted, marginTop:6 }}>Gandhi Engineering College</div>
+            <div style={{ fontSize:12, color:T.muted }}>CSE (Data Science) · 2nd Year</div>
+
+            <div style={{ marginTop:20, padding:14, background:T.bgPanel, borderRadius:10, border:`1px solid ${T.border}` }}>
+              <div style={{ display:"flex", justifyContent:"space-around" }}>
+                {[{label:"Days Present",val:"48"},{label:"Avg Arrival",val:"9:02"},{label:"Accuracy",val:"98%"}].map(s=>(
+                  <div key={s.label} style={{ textAlign:"center" }}>
+                    <div style={{ fontWeight:800, fontSize:18, color:T.accent }}>{s.val}</div>
+                    <div style={{ fontSize:10, color:T.muted }}>{s.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <button className="sat-btn" style={{ width:"100%", justifyContent:"center", marginTop:16 }}>
+              <i className="bi bi-camera" /> Update Face Data
+            </button>
+          </div>
+        </div>
+
+        <div className="col-12 col-lg-8">
+          <div className="sat-card" style={{ padding:24, marginBottom:20 }}>
+            <div style={{ fontWeight:700, fontSize:14, marginBottom:20 }}>Account Information</div>
+            <div className="row g-3">
+              {[
+                {label:"Full Name",    val:"Om Debasish"},
+                {label:"Employee ID",  val:"E001"},
+                {label:"Email",        val:"om@teamelite.ai"},
+                {label:"Department",   val:"CSE (Data Science)"},
+                {label:"Role",         val:"Admin"},
+                {label:"Joined",       val:"Jan 15, 2024"},
+              ].map(f=>(
+                <div className="col-12 col-md-6" key={f.label}>
+                  <label className="sat-label">{f.label}</label>
+                  <input className="sat-input" defaultValue={f.val} />
+                </div>
+              ))}
+            </div>
+            <div style={{ marginTop:20 }}>
+              <button className="sat-btn"><i className="bi bi-check-lg" /> Save Changes</button>
+            </div>
+          </div>
+
+          <div className="sat-card" style={{ padding:24 }}>
+            <div style={{ fontWeight:700, fontSize:14, marginBottom:16 }}>Security Settings</div>
+            <div className="row g-3">
+              <div className="col-12">
+                <label className="sat-label">Current Password</label>
+                <input className="sat-input" type="password" placeholder="••••••••" />
+              </div>
+              <div className="col-12 col-md-6">
+                <label className="sat-label">New Password</label>
+                <input className="sat-input" type="password" placeholder="••••••••" />
+              </div>
+              <div className="col-12 col-md-6">
+                <label className="sat-label">Confirm Password</label>
+                <input className="sat-input" type="password" placeholder="••••••••" />
+              </div>
+            </div>
+            <div style={{ marginTop:20 }}>
+              <button className="sat-btn-ghost"><i className="bi bi-shield-lock" /> Update Password</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── SIDEBAR ──────────────────────────────────────────────────────────────────
+function Sidebar({ page, setPage, onLogout }) {
+  const navItems = [
+    { id:"dashboard",   icon:"bi-grid-fill",           label:"Dashboard"   },
+    { id:"attendance",  icon:"bi-calendar-check-fill", label:"Attendance"  },
+    { id:"register",    icon:"bi-person-plus-fill",    label:"Register Face"},
+    { id:"alerts",      icon:"bi-bell-fill",           label:"Alerts",  badge:4 },
+    { id:"profile",     icon:"bi-person-circle",       label:"Profile"     },
+  ];
+
+  return (
+    <div className="sat-sidebar">
+      {/* Logo */}
+      <div style={{ padding:"24px 20px 20px", borderBottom:`1px solid ${T.border}` }}>
+        <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+          <div style={{ width:38, height:38, borderRadius:10, background:T.accentGl, border:`1.5px solid ${T.accent}55`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:18, color:T.accent }}>
+            <i className="bi bi-person-bounding-box" />
+          </div>
+          <div>
+            <div style={{ fontWeight:800, fontSize:15, color:T.text }}>SmartAttend</div>
+            <div style={{ fontSize:9, color:T.muted, fontFamily:"DM Mono", letterSpacing:1.5 }}>TEAM ELITE</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Nav */}
+      <nav style={{ flex:1, padding:"14px 0" }}>
+        <div style={{ fontSize:9, color:T.muted, fontFamily:"DM Mono", letterSpacing:2, padding:"0 20px", marginBottom:8 }}>MAIN MENU</div>
+        {navItems.map(n=>(
+          <div key={n.id} className={`sat-nav-item ${page===n.id?"active":""}`} onClick={()=>setPage(n.id)}>
+            <i className={n.icon} style={{ fontSize:15, width:18, textAlign:"center" }} />
+            <span style={{ flex:1 }}>{n.label}</span>
+            {n.badge && <span style={{ background:T.red, color:"#fff", fontSize:9, fontWeight:700, padding:"1px 7px", borderRadius:10 }}>{n.badge}</span>}
+          </div>
+        ))}
+      </nav>
+
+      {/* Bottom */}
+      <div style={{ padding:"14px 12px", borderTop:`1px solid ${T.border}` }}>
+        <div style={{ padding:"10px 8px", fontSize:12, color:T.muted }}>
+          <span className="pulse-dot" style={{ width:6, height:6 }} />
+          System Live · All cameras OK
+        </div>
+        <div className="sat-nav-item" onClick={onLogout}>
+          <i className="bi bi-box-arrow-left" style={{ fontSize:15 }} />
+          Sign Out
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── TOPBAR ───────────────────────────────────────────────────────────────────
+function Topbar({ page, setPage }) {
+  const titles = { dashboard:"Dashboard", attendance:"Attendance Records", register:"Register New Face", alerts:"Alerts", profile:"Profile" };
+
+  return (
+    <div className="sat-topbar">
+      <div>
+        <div style={{ fontWeight:700, fontSize:15, color:T.text }}>{titles[page]}</div>
+        <div style={{ fontSize:11, color:T.muted, fontFamily:"DM Mono" }}>
+          {new Date().toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+        </div>
+      </div>
+      <div style={{ display:"flex", alignItems:"center", gap:16 }}>
+        <div style={{ position:"relative" }}>
+          <i className="bi bi-search" style={{ position:"absolute", left:12, top:"50%", transform:"translateY(-50%)", color:T.muted, fontSize:13 }} />
+          <input className="topbar-search" placeholder="Search..." />
+        </div>
+        <div style={{ position:"relative", cursor:"pointer" }} onClick={()=>setPage("alerts")}>
+          <i className="bi bi-bell" style={{ fontSize:20, color:T.muted }} />
+          <div className="notification-badge">4</div>
+        </div>
+        <div style={{ display:"flex", alignItems:"center", gap:9, cursor:"pointer" }} onClick={()=>setPage("profile")}>
+          <div className="avatar" style={{ background:T.accentGl, border:`1.5px solid ${T.accent}44`, color:T.accent }}>OD</div>
+          <div style={{ display:"none" }}>
+            <div style={{ fontSize:12, fontWeight:700 }}>Om Debasish</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── APP ROOT ─────────────────────────────────────────────────────────────────
+export default function App() {
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [page, setPage] = useState("dashboard");
+
+  const pageMap = {
+    dashboard: <DashboardPage />,
+    attendance: <AttendancePage />,
+    register: <RegisterPage />,
+    alerts: <AlertsPage />,
+    profile: <ProfilePage />,
+  };
+
+  return (
+    <>
+      <BootstrapLoader />
+      <style>{globalCSS}</style>
+
+      {!loggedIn ? (
+        <LoginPage onLogin={()=>setLoggedIn(true)} />
+      ) : (
+        <div style={{ display:"flex" }}>
+          <Sidebar page={page} setPage={setPage} onLogout={()=>setLoggedIn(false)} />
+          <div className="sat-main" style={{ flex:1 }}>
+            <Topbar page={page} setPage={setPage} />
+            <div key={page}>
+              {pageMap[page]}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+
+
+
+function LogoutPanel() {
+  const [loggingOut, setLoggingOut] = useState(true);
+  const [completed, setCompleted] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoggingOut(false);
+      setCompleted(true);
+    }, 2500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="logout-wrapper">
+      <Card className="dashboard-card text-center logout-card">
+        <Card.Body>
+          {loggingOut && (
+            <>
+              <Spinner animation="border" variant="primary" className="mb-3" />
+              <h4 className="text-white">Logging you out...</h4>
+              <p className="text-muted">Please wait while we end your session.</p>
+            </>
+          )}
+
+          {completed && (
+            <div className="fade-in">
+              <FaSignOutAlt size={40} className="text-success mb-3" />
+              <h4 className="text-white">Successfully Logged Out</h4>
+              <p className="text-muted">
+                Your session has been securely closed.
+              </p>
+              <Button variant="primary" className="mt-3">
+                Go to Login
+              </Button>
+            </div>
+          )}
+        </Card.Body>
+      </Card>
+    </div>
+  );
+}

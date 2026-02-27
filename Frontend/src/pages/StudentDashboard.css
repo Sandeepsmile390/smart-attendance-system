@@ -1,0 +1,212 @@
+/* ================= ROOT ================= */
+.dashboard-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  min-height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+.sidebar h4 {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Nav Links */
+.nav-item-custom {
+  color: #cccccc !important;
+  padding: 12px 15px !important;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.nav-item-custom:hover {
+  background: rgba(0, 198, 255, 0.2);
+  color: #ffffff !important;
+}
+
+.nav-item-custom.active {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(0, 198, 255, 0.5);
+}
+
+/* ================= CONTENT AREA ================= */
+.content-area {
+  background: rgba(255, 255, 255, 0.03);
+  min-height: 100vh;
+  backdrop-filter: blur(10px);
+}
+
+/* ================= CARDS ================= */
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: none !important;
+  border-radius: 15px !important;
+  backdrop-filter: blur(15px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0, 198, 255, 0.3);
+}
+
+/* Icon Box */
+.icon-box {
+  font-size: 28px;
+  color: #00c6ff;
+  background: rgba(0, 198, 255, 0.15);
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= TABLE ================= */
+.custom-table {
+  color: #ffffff !important;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.custom-table thead {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.custom-table th {
+  border: none !important;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.custom-table td {
+  border: none !important;
+  padding: 12px;
+  vertical-align: middle;
+}
+
+.custom-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.custom-table tbody tr:hover {
+  background: rgba(0, 198, 255, 0.15);
+  transform: scale(1.01);
+}
+
+/* ================= PROGRESS BAR ================= */
+.progress {
+  height: 10px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+}
+
+.progress-bar {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ================= BUTTONS ================= */
+.btn-info {
+  background: linear-gradient(90deg, #00c6ff, #0072ff) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.btn-info:hover {
+  opacity: 0.9;
+}
+
+.btn-danger:hover,
+.btn-success:hover {
+  transform: scale(1.05);
+  transition: 0.2s ease;
+}
+
+/* ================= ALERT ================= */
+.alert {
+  border: none !important;
+  border-radius: 10px !important;
+  backdrop-filter: blur(10px);
+}
+
+/* ================= MODAL ================= */
+.modal-content {
+  background: rgba(20, 30, 48, 0.95) !important;
+  color: #ffffff;
+  border-radius: 15px;
+  border: none;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .sidebar {
+    min-height: auto;
+    text-align: center;
+  }
+
+  .nav-item-custom {
+    margin-bottom: 5px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .content-area {
+    padding: 20px !important;
+  }
+
+  .dashboard-card {
+    margin-bottom: 15px;
+  }
+
+  .icon-box {
+    font-size: 22px;
+    padding: 10px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+}
+
+/* Small Devices */
+@media (max-width: 480px) {
+  .nav-item-custom {
+    font-size: 14px;
+    padding: 8px !important;
+  }
+
+  .dashboard-card {
+    border-radius: 12px !important;
+  }
+
+  .icon-box {
+    font-size: 20px;
+  }
+}

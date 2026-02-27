@@ -1,0 +1,5 @@
+write this in terminal
+./ ---->   mongod
+./backend ---> node server.js
+./Frontend --->  npm run dev
+./  --->  python main.py
